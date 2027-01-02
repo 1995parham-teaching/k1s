@@ -1,14 +1,17 @@
 ---
-apiVersion: extensions/v1beta1
+apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: k1s
 spec:
   rules:
-    - host: k1s.kube.parham.home
+    - host: k1s.localhost
       http:
         paths:
           - path: /
+            pathType: Prefix
             backend:
-              serviceName: k1s
-              servicePort: 1378
+              service:
+                name: k1s
+                port:
+                  name: http
